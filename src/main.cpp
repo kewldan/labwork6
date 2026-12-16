@@ -1,0 +1,40 @@
+#include "bmp.hpp"
+#include "watermark.hpp"
+
+#include <cstdlib>
+#include <cstring>
+#include <exception>
+#include <iostream>
+#include <utility>
+
+namespace {
+
+void PrintUsage(std::ostream& out) {
+    out << "Использование: watermark <исходник.bmp> <знак.bmp> <результат.bmp>\n";
+}
+
+}  // namespace
+
+int main(int argc, char* argv[]) {
+    if (argc == 2 && (std::strcmp(argv[1], "--help") == 0 || std::strcmp(argv[1], "-h") == 0)) {
+        PrintUsage(std::cout);
+        return EXIT_SUCCESS;
+    }
+
+    if (argc != 4) {
+        PrintUsage(std::cerr);
+        return EXIT_FAILURE;
+    }
+
+    try {
+        auto original = ImageBmp::Load(argv[1]);
+        const auto watermark = ImageBmp::Load(argv[2]);
+        const auto result = ApplyWatermark(std::move(original), watermark);
+        result.Save(argv[3]);
+        std::cout << "Результат сохранён в «" << argv[3] << "»\n";
+        return EXIT_SUCCESS;
+    } catch (const std::exception& error) {
+        std::cerr << "Ошибка: " << error.what() << '\n';
+        return EXIT_FAILURE;
+    }
+}
