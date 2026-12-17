@@ -1,0 +1,21 @@
+name: Сборка и проверка
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: Сборка и проверка на Ubuntu
+    runs-on: ubuntu-latest
+    steps:
+      - name: Получить исходники
+        uses: actions/checkout@v4
+      - name: Настроить сборку
+        run: cmake -S . -B build
+      - name: Собрать программу
+        run: cmake --build build
+      - name: Проверить результат на примере
+        run: ctest --test-dir build --output-on-failure
