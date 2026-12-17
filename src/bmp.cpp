@@ -88,9 +88,10 @@ ImageBmp ImageBmp::Load(const std::filesystem::path& path) {
     ImageBmp image(width, height);
     const auto pixel_bytes = static_cast<std::streamsize>(width * sizeof(Pixel));
     const auto padding = static_cast<std::streamsize>(RowSize(width)) - pixel_bytes;
+    std::array<char, 3> padding_bytes{};
     for (std::uint32_t row = height; row > 0; --row) {
         auto* pixels = reinterpret_cast<char*>(&image.GetPixel(0, row - 1));
-        if (!input.read(pixels, pixel_bytes) || !input.ignore(padding)) {
+        if (!input.read(pixels, pixel_bytes) || !input.read(padding_bytes.data(), padding)) {
             throw FileError(path, "Не удалось прочитать пиксели из файла BMP");
         }
     }
