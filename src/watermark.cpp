@@ -23,8 +23,8 @@ ImageBmp ApplyWatermark(ImageBmp original, const ImageBmp& watermark) {
 
     for (std::uint32_t y = 0; y < original.Height(); ++y) {
         for (std::uint32_t x = 0; x < original.Width(); ++x) {
-            auto& base = original.GetPixel(x, y);
-            const auto& mark = watermark.GetPixel(x, y);
+            Pixel& base = original.GetPixel(x, y);
+            const Pixel& mark = watermark.GetPixel(x, y);
             base = {
                 Average(base.blue, mark.blue),
                 Average(base.green, mark.green),

@@ -78,16 +78,16 @@ ImageBmp ImageBmp::Load(const std::filesystem::path& path) {
                         "BITMAPINFOHEADER в файле");
     }
 
-    const auto offset = ReadNumber(header, 10, 4);
-    const auto width = ReadNumber(header, 18, 4);
-    const auto height = ReadNumber(header, 22, 4);
+    const std::uint32_t offset = ReadNumber(header, 10, 4);
+    const std::uint32_t width = ReadNumber(header, 18, 4);
+    const std::uint32_t height = ReadNumber(header, 22, 4);
     if (offset < header.size() || width == 0 || height == 0 ||
         width > kMaxDimension || height > kMaxDimension) {
         throw FileError(path,
                         "Неверные размеры или смещение пикселей в файле BMP");
     }
 
-    const auto bitmap_size = RowSize(width) * height;
+    const std::uint64_t bitmap_size = RowSize(width) * height;
     input.seekg(0, std::ios::end);
     const std::streamoff file_size = input.tellg();
     if (file_size < 0 ||
@@ -100,13 +100,13 @@ ImageBmp ImageBmp::Load(const std::filesystem::path& path) {
 
     input.seekg(offset);
     ImageBmp image(width, height);
-    const auto pixel_bytes =
+    const std::streamsize pixel_bytes =
         static_cast<std::streamsize>(width * sizeof(Pixel));
-    const auto padding =
+    const std::streamsize padding =
         static_cast<std::streamsize>(RowSize(width)) - pixel_bytes;
     std::array<char, 3> padding_bytes{};
     for (std::uint32_t row = height; row > 0; --row) {
-        auto* pixels = reinterpret_cast<char*>(&image.GetPixel(0, row - 1));
+        char* pixels = reinterpret_cast<char*>(&image.GetPixel(0, row - 1));
         if (!input.read(pixels, pixel_bytes) ||
             !input.read(padding_bytes.data(), padding)) {
             throw FileError(path, "Не удалось прочитать пиксели из файла BMP");
@@ -123,7 +123,7 @@ void ImageBmp::Save(const std::filesystem::path& path) const {
     }
 
     Header header{};
-    const auto bitmap_size =
+    const std::uint32_t bitmap_size =
         static_cast<std::uint32_t>(RowSize(width_) * height_);
     header[0] = 'B';
     header[1] = 'M';
@@ -137,13 +137,13 @@ void ImageBmp::Save(const std::filesystem::path& path) const {
     WriteNumber(header, 34, 4, bitmap_size);
     output.write(reinterpret_cast<const char*>(header.data()), header.size());
 
-    const auto pixel_bytes =
+    const std::streamsize pixel_bytes =
         static_cast<std::streamsize>(width_ * sizeof(Pixel));
-    const auto padding =
+    const std::streamsize padding =
         static_cast<std::streamsize>(RowSize(width_)) - pixel_bytes;
     const std::array<char, 3> zeroes{};
     for (std::uint32_t row = height_; row > 0; --row) {
-        const auto* pixels =
+        const char* pixels =
             reinterpret_cast<const char*>(&GetPixel(0, row - 1));
         output.write(pixels, pixel_bytes);
         output.write(zeroes.data(), padding);

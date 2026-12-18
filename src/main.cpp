@@ -29,9 +29,9 @@ int main(int argc, char* argv[]) {
     }
 
     try {
-        auto original = ImageBmp::Load(argv[1]);
-        const auto watermark = ImageBmp::Load(argv[2]);
-        const auto result = ApplyWatermark(std::move(original), watermark);
+        ImageBmp original = ImageBmp::Load(argv[1]);
+        const ImageBmp watermark = ImageBmp::Load(argv[2]);
+        const ImageBmp result = ApplyWatermark(std::move(original), watermark);
         result.Save(argv[3]);
         std::cout << "Результат сохранён в \"" << argv[3] << "\"\n";
 
