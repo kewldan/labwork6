@@ -1,22 +1,24 @@
-#include "bmp.hpp"
-#include "watermark.hpp"
-
 #include <cstdlib>
 #include <cstring>
 #include <exception>
 #include <iostream>
 #include <utility>
 
+#include "bmp.hpp"
+#include "watermark.hpp"
+
 namespace {
 
 void PrintUsage(std::ostream& out) {
-    out << "Использование: watermark <исходник.bmp> <знак.bmp> <результат.bmp>\n";
+    out << "Использование: watermark <исходник.bmp> <знак.bmp> "
+           "<результат.bmp>\n";
 }
 
 }  // namespace
 
 int main(int argc, char* argv[]) {
-    if (argc == 2 && (std::strcmp(argv[1], "--help") == 0 || std::strcmp(argv[1], "-h") == 0)) {
+    if (argc == 2 && (std::strcmp(argv[1], "--help") == 0 ||
+                      std::strcmp(argv[1], "-h") == 0)) {
         PrintUsage(std::cout);
         return EXIT_SUCCESS;
     }
