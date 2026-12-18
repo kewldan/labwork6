@@ -21,6 +21,7 @@ ctest --test-dir build --output-on-failure
 | --- | --- | --- | --- |
 | Портрет с надписью BMP | [BMP](examples/brba/original.bmp) | [BMP](examples/brba/watermark.bmp) | [BMP](examples/brba/expected.bmp) |
 | Лев с буквой W | [BMP](examples/lion/original.bmp) | [BMP](examples/lion/watermark.bmp) | [BMP](examples/lion/expected.bmp) |
+| ИТМО ОП | [BMP](examples/codestyle/original.bmp) | [BMP](examples/codestyle/watermark.bmp) | [BMP](examples/codestyle/expected.bmp) |
 
 ## Тесты
 
