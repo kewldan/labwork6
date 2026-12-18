@@ -123,7 +123,7 @@ void ImageBmp::Save(const std::filesystem::path& path) const {
     }
 
     Header header{};
-    const std::uint32_t bitmap_size =
+    const auto bitmap_size =
         static_cast<std::uint32_t>(RowSize(width_) * height_);
     header[0] = 'B';
     header[1] = 'M';
@@ -137,7 +137,7 @@ void ImageBmp::Save(const std::filesystem::path& path) const {
     WriteNumber(header, 34, 4, bitmap_size);
     output.write(reinterpret_cast<const char*>(header.data()), header.size());
 
-    const std::streamsize pixel_bytes =
+    const auto pixel_bytes =
         static_cast<std::streamsize>(width_ * sizeof(Pixel));
     const std::streamsize padding =
         static_cast<std::streamsize>(RowSize(width_)) - pixel_bytes;

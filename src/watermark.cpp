@@ -8,7 +8,7 @@
 namespace {
 
 std::uint8_t Average(std::uint8_t base, std::uint8_t mark) {
-    const int sum = base + mark;
+    const std::uint16_t sum = base + mark;
     return static_cast<std::uint8_t>(sum / 2);
 }
 
