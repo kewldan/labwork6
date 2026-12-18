@@ -15,8 +15,10 @@ std::uint8_t Average(std::uint8_t base, std::uint8_t mark) {
 }  // namespace
 
 ImageBmp ApplyWatermark(ImageBmp original, const ImageBmp& watermark) {
-    if (original.Width() != watermark.Width() || original.Height() != watermark.Height()) {
-        throw std::invalid_argument("Размеры исходного изображения и водяного знака не совпадают");
+    if (original.Width() != watermark.Width() ||
+        original.Height() != watermark.Height()) {
+        throw std::invalid_argument(
+            "Размеры исходного изображения и водяного знака не совпадают");
     }
 
     for (std::uint32_t y = 0; y < original.Height(); ++y) {

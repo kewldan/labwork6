@@ -12,7 +12,7 @@ struct Pixel {
 };
 
 class ImageBmp {
-public:
+ public:
     static ImageBmp Load(const std::filesystem::path& path);
     void Save(const std::filesystem::path& path) const;
 
@@ -24,11 +24,12 @@ public:
         return pixels_[(static_cast<std::size_t>(y) * width_) + x];
     }
 
-    [[nodiscard]] const Pixel& GetPixel(std::uint32_t x, std::uint32_t y) const noexcept {
+    [[nodiscard]] const Pixel& GetPixel(std::uint32_t x,
+                                        std::uint32_t y) const noexcept {
         return pixels_[(static_cast<std::size_t>(y) * width_) + x];
     }
 
-private:
+ private:
     ImageBmp(std::uint32_t width, std::uint32_t height);
 
     std::uint32_t width_;
