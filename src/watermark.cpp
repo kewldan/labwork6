@@ -7,9 +7,11 @@
 
 namespace {
 
+constexpr uint8_t kBlend = 50;  // 0-100
+
 std::uint8_t Average(std::uint8_t base, std::uint8_t mark) {
-    const std::uint16_t sum = base + mark;
-    return static_cast<std::uint8_t>(sum / 2);
+    const std::uint32_t sum = (base * kBlend) + (mark * (100 - kBlend));
+    return static_cast<std::uint8_t>(sum / 100);
 }
 
 }  // namespace
