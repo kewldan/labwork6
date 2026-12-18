@@ -34,9 +34,11 @@ int main(int argc, char* argv[]) {
         const auto result = ApplyWatermark(std::move(original), watermark);
         result.Save(argv[3]);
         std::cout << "Результат сохранён в «" << argv[3] << "»\n";
+
         return EXIT_SUCCESS;
     } catch (const std::exception& error) {
         std::cerr << "Ошибка: " << error.what() << '\n';
+        
         return EXIT_FAILURE;
     }
 }
